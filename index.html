@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Cricket-Game</title>
+    <link href="index.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Rules:
+    User choice   defeats    Computers choice 
+    Bat           defeats          Ball
+    Ball          defeats          Stump
+    Stump         defeats          Bat -->
+
+    <h1 id="name">Bat ball stump game</h1>
+
+    <!-- BAT button -->
+    <button onclick="
+        computer_choice = generate_choice();
+        if (computer_choice === 'BALL') {
+            result_msg = 'You won';
+            score.win++;
+        } else if (computer_choice === 'STUMP') {
+            result_msg = 'Computer won';
+            score.lost++;
+        } else {
+            result_msg = 'It\'s a tie';
+            score.tie++;
+        }
+        localStorage.setItem('score', JSON.stringify(score));
+        alert(`You've chosen BAT and computer's choice is ${computer_choice} — ${result_msg}
+         ${score.display_score()}`);
+    ">Bat</button>
+
+    <!-- BALL button -->
+    <button onclick="
+        computer_choice = generate_choice();
+        if (computer_choice === 'STUMP') {
+            result_msg = 'You won';
+            score.win++;
+        } else if (computer_choice === 'BAT') {
+            result_msg = 'Computer won';
+            score.lost++;
+        } else {
+            result_msg = 'It\'s a tie';
+            score.tie++;
+        }
+        localStorage.setItem('score', JSON.stringify(score));
+        alert(`You've chosen BALL and computer's choice is ${computer_choice} — ${result_msg}
+        ${score.display_score()}`);
+    ">Ball</button>
+
+    <!-- STUMP button -->
+    <button onclick="
+        computer_choice = generate_choice();
+        if (computer_choice === 'BAT') {
+            result_msg = 'You won';
+            score.win++;
+        } else if (computer_choice === 'BALL') {
+            result_msg = 'Computer won';
+            score.lost++;
+        } else {
+            result_msg = 'It\'s a tie';
+            score.tie++;
+        }
+        localStorage.setItem('score', JSON.stringify(score));
+        alert(`You've chosen STUMP and computer's choice is ${computer_choice} — ${result_msg}
+         ${score.display_score()}`);
+    ">Stump</button>
+
+    <!-- RESET BUTTON -->
+    <!-- clear() function only clears the values in local storage but we want all win,lost and tie to be 0 too -->
+    <button onclick="
+        localStorage.clear();
+        score.win = 0;
+        score.lost = 0;
+        score.tie = 0;
+        alert('Score has been reset.');
+    ">Clear</button>
+
+    <!-- Embedded JS -->
+    <script>
+        let result_msg;
+        let computer_choice;
+
+        // Function to generate computer's choice
+        function generate_choice() {
+            let choice;
+            let random_num = Math.random() * 3;
+            if (random_num >= 0 && random_num < 1) {
+                choice = 'BAT';
+            } else if (random_num >= 1 && random_num < 2) {
+                choice = 'BALL';
+            } else {
+                choice = 'STUMP';
+            }
+            return choice;
+        }
+
+        // Base score object with method
+        let base_score = {
+            win: 0,
+            lost: 0,
+            tie: 0,
+            display_score() {
+                return `Won: ${this.win} , Lost: ${this.lost} and Tie: ${this.tie}`;
+            }
+        };
+
+        // Retrieve score from storage
+        let saved_score = JSON.parse(localStorage.getItem('score')); // we made a container to retrieve score
+        // Merge saved values into base_score so method is kept
+        let score = Object.assign({}, base_score, saved_score || {});
+    </script>
+
+</body>
+</html>
